@@ -29,6 +29,15 @@ h2{margin:0;font-size:36px}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:8px;text-decoration:none;font-weight:600}
 .btn.primary{background:#C6F23A;color:#111418}
 .btn.ghost{border:1px solid #5B616A;color:#F4F4F0;font-weight:500}
+.signup{display:flex;flex-direction:column;gap:18px;max-width:560px}
+.signup label{display:flex;flex-direction:column;gap:8px;font-weight:500;font-size:16px}
+.signup .opt{color:#A7ADB5;font-weight:400;font-size:14px}
+.signup input,.signup select,.signup textarea{font:inherit;font-size:16px;padding:12px 14px;border-radius:8px;border:1px solid #5B616A;background:#1A1E24;color:#F4F4F0}
+.signup input:focus,.signup select:focus,.signup textarea:focus{outline:2px solid #C6F23A;outline-offset:1px}
+.signup button{border:0;cursor:pointer;font:inherit;font-weight:600;align-self:flex-start}
+.signup .fine{margin:0;font-size:14px;color:#A7ADB5}
+.thanks{max-width:560px;padding:24px;border:1px solid #C6F23A;border-radius:12px}
+.thanks h3{margin:0 0 8px;font-size:24px}.thanks p{margin:0;color:#C9CDD3}
 .facts{display:flex;flex-wrap:wrap;gap:12px 40px;font-size:16px;color:#A7ADB5}
 .facts strong{color:#F4F4F0}
 .stack{display:flex;flex-direction:column;gap:32px}
@@ -61,7 +70,7 @@ footer .wrap{padding:24px 20px}
 <header class="dark">
 <div class="wrap">
 <span class="logo">Backstage Tax</span>
-<a class="navlink" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=yQIqDhY6J0KMpGSropy1w-M-ZvoiCz9GjHSmVmW8dvFURE5INkpBSjRGNllYMFFHQ01RUkwzMlRQQS4u">Get started</a>
+<a class="navlink" href="#start">Get started</a>
 </div>
 </header>
 
@@ -71,7 +80,7 @@ footer .wrap{padding:24px 20px}
 <h1>Your self assessment, drafted for you. A flat £199.</h1>
 <p class="lead">You upload your gig income and receipts. I draft your 2025/26 return, you check it, and I file it before the 31 January 2027 deadline.</p>
 <div class="btns">
-<a class="btn primary" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=yQIqDhY6J0KMpGSropy1w-M-ZvoiCz9GjHSmVmW8dvFURE5INkpBSjRGNllYMFFHQ01RUkwzMlRQQS4u">Get started</a>
+<a class="btn primary" href="#start">Get started</a>
 <a class="btn ghost" href="#included">See what's included</a>
 </div>
 <div class="facts">
@@ -143,10 +152,27 @@ footer .wrap{padding:24px 20px}
 <div class="wrap stack" style="gap:20px">
 <h2>Get started</h2>
 <p class="lead">£199 flat, everything included. Tell me a little about what you do and I'll send a simple checklist of exactly what I need from you. It takes about a minute.</p>
-<div class="btns" style="align-items:center">
-<a class="btn primary" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=yQIqDhY6J0KMpGSropy1w-M-ZvoiCz9GjHSmVmW8dvFURE5INkpBSjRGNllYMFFHQ01RUkwzMlRQQS4u">Get started</a>
+<form id="signup" class="signup" action="https://formspree.io/f/mnpvzepq" method="POST">
+<label>Your name<input name="name" type="text" required autocomplete="name"></label>
+<label>Your email<input name="email" type="email" required autocomplete="email"></label>
+<label>What do you do?
+<select name="profession" required>
+<option value="" disabled selected>Choose one</option>
+<option>DJ</option><option>Producer</option><option>Artist</option><option>Tour manager</option><option>Model</option><option>Photographer or videographer</option><option>Another kind of creative</option>
+</select></label>
+<label>Roughly what did you earn from your creative work in 2025/26? <span class="opt">Optional</span>
+<select name="income">
+<option value="">Prefer not to say</option>
+<option>Under £30,000</option><option>£30,000 to £80,000</option><option>£80,000 to £150,000</option><option>Over £150,000</option>
+</select></label>
+<label>Anything I should know? <span class="opt">Optional</span><textarea name="notes" rows="3" placeholder="Who you work with, other income, anything unusual"></textarea></label>
+<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none">
+<button class="btn primary" type="submit">Send me my checklist</button>
+<p class="fine">No bank details, UTR or National Insurance number needed at this stage. I'll reply within one working day.</p>
+<p id="signup-msg" role="status" class="fine"></p>
+</form>
+<div class="thanks" id="thanks" hidden><h3>Thank you!</h3><p>I'll email your checklist within one working day. Maria, Backstage Tax</p></div>
 <span style="font-size:16px;color:#A7ADB5">maria@backstagetax.co.uk</span>
-</div>
 </div>
 </section>
 
@@ -180,5 +206,13 @@ Backstage Tax is a trading name of Maria Mendis, accountant. Insured for profess
 </div>
 </footer>
 
+<script>
+document.getElementById('signup').addEventListener('submit',function(e){
+e.preventDefault();var f=e.target,m=document.getElementById('signup-msg'),b=f.querySelector('button');
+b.disabled=true;m.textContent='Sending...';
+fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}).then(function(r){
+if(r.ok){f.hidden=true;document.getElementById('thanks').hidden=false}else{throw 0}
+}).catch(function(){b.disabled=false;m.textContent='Something went wrong. Please email maria@backstagetax.co.uk instead.'})});
+</script>
 </body>
 </html>
